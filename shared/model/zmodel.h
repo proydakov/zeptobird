@@ -2,6 +2,8 @@
 
 #include <render/irenderable.h>
 
+#include <vector>
+
 class zmodel : public irenderable
 {
 public:

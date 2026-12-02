@@ -1,6 +1,5 @@
 #pragma once
 
-#include <ctime>
 #include <common/zsize.h>
 #include <common/ztime.h>
 #include <common/zinput.h>

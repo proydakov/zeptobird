@@ -1,12 +1,14 @@
 #pragma once
 
-#include <memory>
-
 #include <math/zmath.h>
 #include <common/ztime.h>
 #include <common/zrect.h>
 #include <common/zinput.h>
 #include <render/irenderable.h>
+
+#include <memory>
+#include <string>
+#include <vector>
 
 class irender;
 class ianimation;
