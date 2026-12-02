@@ -16,12 +16,24 @@ namespace {
     std::string build_file_path(const std::string& name)
     {
         NSURL *url = [[[NSFileManager defaultManager] URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] lastObject];
+        if (nil == url) {
+            std::cerr << "build_file_path: document directory not found" << std::endl;
+            return {};
+        }
 
         NSString *fn = [[NSString alloc] initWithCString:name.c_str() encoding:NSUTF8StringEncoding];
         NSString *path = [url.path stringByAppendingPathComponent:fn];
+        if (nil == path) {
+            std::cerr << "build_file_path: failed to build path for: " << name << std::endl;
+            return {};
+        }
 
-        std::string filepath = std::string([path UTF8String]);
-        return filepath;
+        const char *utf8 = [path UTF8String];
+        if (nullptr == utf8) {
+            return {};
+        }
+
+        return std::string(utf8);
     }
 }
 
@@ -35,20 +47,43 @@ std::string ios_resource::get_text_resource(const std::string& filepath) const
 
     std::cout << "get_text_resource: " << filepath << std::endl;
 
-    std::string filename = filepath.substr(filepath.find_last_of('/') + 1, filepath.length() - 1);
+    const size_t slash = filepath.find_last_of('/');
+    const std::string filename = (std::string::npos == slash) ? filepath : filepath.substr(slash + 1);
 
-    std::string baseFileName = filename.substr(0, filename.find_last_of('.'));
-    std::string extension = filename.substr(filename.find_last_of('.') + 1, filename.length()-1);
+    NSString *fn = nil;
+    NSString *ext = nil;
 
-    NSString *fn = [[NSString alloc] initWithCString:baseFileName.c_str() encoding:NSUTF8StringEncoding];
-    NSString *ext = [[NSString alloc] initWithCString:extension.c_str() encoding:NSUTF8StringEncoding];
+    const size_t dot = filename.find_last_of('.');
+    if (std::string::npos == dot) {
+        fn = [[NSString alloc] initWithCString:filename.c_str() encoding:NSUTF8StringEncoding];
+    }
+    else {
+        const std::string baseFileName = filename.substr(0, dot);
+        const std::string extension = filename.substr(dot + 1);
+
+        fn = [[NSString alloc] initWithCString:baseFileName.c_str() encoding:NSUTF8StringEncoding];
+        ext = [[NSString alloc] initWithCString:extension.c_str() encoding:NSUTF8StringEncoding];
+    }
 
     NSString *path = [[NSBundle mainBundle] pathForResource:fn ofType:ext];
+    if (nil == path) {
+        std::cerr << "get_text_resource: resource not found: " << filepath << std::endl;
+        return {};
+    }
 
     //load
-    const char *sources = (char *)[[NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] UTF8String];
-    const std::string resource(sources);
-    return resource;
+    NSString *content = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil];
+    if (nil == content) {
+        std::cerr << "get_text_resource: failed to read: " << filepath << std::endl;
+        return {};
+    }
+
+    const char *sources = [content UTF8String];
+    if (nullptr == sources) {
+        return {};
+    }
+
+    return std::string(sources);
 }
 
 void ios_resource::save_text_data(const std::string& name, const std::string& data)
