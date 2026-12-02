@@ -5,6 +5,8 @@ generated_resource.h
 # Build cmake folder
 .cxx/
 build/
+build-gcc/
+build-clang/
 build-sdl2*/
 build-html5/
 
