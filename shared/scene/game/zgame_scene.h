@@ -3,6 +3,7 @@
 #include <scene/iscene.h>
 #include <render/zcolor.h>
 
+#include <cstddef>
 #include <memory>
 #include <vector>
 #include <random>

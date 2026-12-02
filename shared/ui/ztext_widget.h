@@ -1,8 +1,9 @@
 #pragma once
 
-#include <string>
-
 #include <ui/zwidget.h>
+
+#include <string>
+#include <memory>
 
 class ztext_widget : public zwidget
 {
