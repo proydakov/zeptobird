@@ -22,8 +22,8 @@ Android
 
 Open **platforms/android/settings.gradle** in Android Studio. (note RC2.2 support C++ debug)
 
-SDL2 (linux, windows, macosx)
-----------------------------
+SDL2 (linux, macosx)
+--------------------
 
     mkdir build-sdl2
     cd build-sdl2
