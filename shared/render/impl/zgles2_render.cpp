@@ -206,7 +206,7 @@ void zgles2_render::render()
         }
 
         glDisableVertexAttribArray(vPositionAttr);
-        glDisableVertexAttribArray(vPositionAttr);
+        glDisableVertexAttribArray(vColorAttr);
 
         m_data->vertex_statistic += m_data->aabb_buffer.size();
         m_data->vertex_statistic += m_data->geom_buffer.size();
