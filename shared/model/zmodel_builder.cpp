@@ -4,7 +4,18 @@
 
 void zmodel_builder::generate_circle_model(float radius, int angle, std::vector<zvec2>& buffer)
 {
-    const int section = 360 / angle;
+    int step_angle = angle;
+    if (step_angle < 1) {
+        step_angle = 1;
+    }
+    if (step_angle > 360) {
+        step_angle = 360;
+    }
+    while (360 % step_angle != 0) {
+        ++step_angle;
+    }
+
+    const int section = 360 / step_angle;
 
     std::vector<zvec2> temp(section);
     buffer.resize(0);
