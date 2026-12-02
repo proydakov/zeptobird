@@ -3,6 +3,7 @@
 #include <render/irenderable.h>
 
 #include <vector>
+#include <string>
 
 class zmodel : public irenderable
 {

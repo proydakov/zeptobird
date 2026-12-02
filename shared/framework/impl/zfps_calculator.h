@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstddef>
+
 #include <common/ztime.h>
 
 class zfps_calculator
