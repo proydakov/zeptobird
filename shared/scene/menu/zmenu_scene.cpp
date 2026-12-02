@@ -174,7 +174,7 @@ void zmenu_scene::init_main_ui()
                 //std::cout << "record" << std::endl;
 
                 auto records = this->m_record.get_record_text();
-                for(size_t i = 0; i < records.size(); i++) {
+                for(size_t i = 0; i < records.size() && i < m_record_table.size(); i++) {
                     m_record_table[i]->set_text(records[i]);
                 }
 

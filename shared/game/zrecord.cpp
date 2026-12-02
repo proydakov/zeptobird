@@ -3,6 +3,8 @@
 #include <iomanip>
 #include <sstream>
 #include <iostream>
+#include <charconv>
+#include <system_error>
 
 #include <algorithm>
 #include <functional>
@@ -15,19 +17,51 @@
 
 namespace {
 
-    std::string trim(const std::string& str)
-    {
-        size_t first = str.find_first_not_of(' ');
-        if (std::string::npos == first)
-        {
-            return str;
-        }
-        size_t last = str.find_last_not_of(' ');
-        return str.substr(first, (last - first + 1));
+std::string trim(const std::string& str)
+{
+    const char* const whitespace = " \t\r\n";
+    const size_t first = str.find_first_not_of(whitespace);
+    if (std::string::npos == first) {
+        return {};
+    }
+    const size_t last = str.find_last_not_of(whitespace);
+    return str.substr(first, (last - first + 1));
+}
+
+bool parse_record_line(const std::string& buffer, std::string& heroname, int& score)
+{
+    const std::string line = trim(buffer);
+    if (line.empty()) {
+        return false;
     }
 
+    const size_t dot = line.find('.');
+    const size_t last_space = line.find_last_of(' ');
+    if (std::string::npos == dot || std::string::npos == last_space || last_space < dot) {
+        return false;
+    }
+
+    const std::string name = trim(line.substr(dot + 1, last_space - dot - 1));
+    const std::string score_str = trim(line.substr(last_space + 1));
+    if (name.empty() || score_str.empty()) {
+        return false;
+    }
+
+    int value = 0;
+    const char* const begin = score_str.data();
+    const char* const end = begin + score_str.size();
+    const auto result = std::from_chars(begin, end, value);
+    if (std::errc() != result.ec || end != result.ptr) {
+        return false;
+    }
+
+    heroname = name;
+    score = value;
+    return true;
+}
+
 const int RECORD_LINE_WIDTH = 25;
-//const int MAX_RECORD = 5;
+constexpr size_t MAX_RECORD = 5;
 
 const std::string RECORD_FILE_NAME = "record.txt";
 
@@ -101,31 +135,32 @@ std::string zrecord::get_hero_name()
 void zrecord::parse(const std::vector<std::string>& record)
 {
     m_records.clear();
-    std::string::size_type sz;
+    m_records.reserve(std::min(record.size(), MAX_RECORD));
+
     for(size_t i = 0; i < record.size(); i++) {
-        const std::string& buffer = record[i];
-
-        //std::cout << "parse record: " << buffer << std::endl;
-
-        size_t last_space = buffer.find_last_of(' ');
-        std::string heroname_raw = buffer.substr(buffer.find_first_of('.') + 1, last_space - 1);
-        std::string heroname = trim(heroname_raw);
-        std::string score_str = buffer.substr(last_space + 1, buffer.size() - 1);
-        int score = std::stoi(score_str, &sz);;
+        std::string heroname;
+        int score = 0;
+        if(!parse_record_line(record[i], heroname, score)) {
+            continue;
+        }
 
         //std::cout << "heroname: '" << heroname << "'" << " score: '" << score << "'" << std::endl;
 
         m_records.push_back(std::make_pair(heroname, score));
+        if(m_records.size() >= MAX_RECORD) {
+            break;
+        }
     }
 }
 
 void zrecord::build_text_records()
 {
     m_text_records.resize(0);
-    m_text_records.reserve(m_records.size());
+    const size_t count = std::min(m_records.size(), MAX_RECORD);
+    m_text_records.reserve(count);
 
     int header_size = 0;
-    for(size_t i = 0; i < m_records.size(); i++) {
+    for(size_t i = 0; i < count; i++) {
         std::stringstream sstream;
         header_size = 2 + (int)m_records[i].first.size();
         sstream << i + 1 << "." << m_records[i].first << std::setw(RECORD_LINE_WIDTH - header_size) << m_records[i].second;
