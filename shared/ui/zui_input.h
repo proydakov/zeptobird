@@ -1,9 +1,8 @@
 #pragma once
 
-#include <vector>
-#include <memory>
-
 #include <common/zinput.h>
+
+#include <vector>
 
 class zwidget;
 

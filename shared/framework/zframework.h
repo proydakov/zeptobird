@@ -1,10 +1,10 @@
 #pragma once
 
-#include <memory>
-#include <optional>
 #include <common/ztime.h>
 #include <common/zinput.h>
 #include <platform/zplatform.h>
+
+#include <memory>
 
 class zgame;
 class idebug;

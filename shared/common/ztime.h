@@ -1,5 +1,5 @@
 #pragma once
 
-#include <cstdio>
+#include <cstddef>
 
-typedef std::size_t ztime;
+using ztime = std::size_t;

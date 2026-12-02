@@ -1,7 +1,10 @@
 #pragma once
 
-#include <memory>
 #include <scene/iscene_object.h>
+#include <render/zcolor.h>
+
+#include <memory>
+#include <utility>
 
 class zmodel;
 

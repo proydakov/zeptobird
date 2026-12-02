@@ -9,6 +9,9 @@
 #include <variant>
 #include <iostream>
 #include <functional>
+#include <string>
+#include <cstddef>
+#include <cstdlib>
 
 #include <common/zinput.h>
 #include <platform/zplatform.h>
