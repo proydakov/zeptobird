@@ -191,6 +191,7 @@ void zgles2_render::render()
         glEnableVertexAttribArray(vColorAttr);
 
         // draw model
+        if (!m_data->geom_buffer.empty())
         {
             glVertexAttribPointer(vPositionAttr, 3, GL_FLOAT, GL_FALSE, sizeof(color_vertex), &m_data->geom_buffer[0].position);
             glVertexAttribPointer(vColorAttr, 3, GL_FLOAT, GL_TRUE, sizeof(color_vertex), &m_data->geom_buffer[0].color);
@@ -216,6 +217,7 @@ void zgles2_render::render()
     }
 
     // render ui text
+    if (!m_data->text_buffer.empty())
     {
         glUseProgram(m_data->widget_program.get_id());
 

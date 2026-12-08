@@ -10,7 +10,7 @@ zvec4::zvec4(zfloat x_, zfloat y_, zfloat z_, zfloat w_) : x(x_), y(y_), z(z_), 
 
 void zvec4::set_zero()
 {
-    x = 0.0f; y = 0.0f; z = 0.0f;
+    x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f;
 }
 
 void zvec4::set(zfloat x_, zfloat y_, zfloat z_, zfloat w_)
