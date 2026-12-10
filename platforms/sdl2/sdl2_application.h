@@ -75,9 +75,9 @@ int sdl2_main(int argc, char* argv[])
         });
 
         std::variant<std::monostate, sdl2_sound, fake_sound> sound;
-        
+
         sdl2_resource resource;
-        
+
         zplatform platform(cmd_opt.has_sound ?
                 reinterpret_cast<isound&>(sound.emplace<sdl2_sound>()) :
                 reinterpret_cast<isound&>(sound.emplace<fake_sound>()),
@@ -153,4 +153,3 @@ int sdl2_main(int argc, char* argv[])
 
     return result;
 }
-
